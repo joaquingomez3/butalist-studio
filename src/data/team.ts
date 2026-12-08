@@ -9,6 +9,7 @@ export type TeamMember = {
     github?: string;
     linkedin?: string;
     twitter?: string;
+    portfolio?: string;
   };
 };
 
@@ -25,6 +26,7 @@ export const team: TeamMember[] = [
     social: {
       github: "https://github.com/joaquingomez3",
       linkedin: "https://www.linkedin.com/in/joaquingomez-dev/",
+      portfolio: "https://joaquin-gomez-dev.vercel.app/",
     },
   },
   {
