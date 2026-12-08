@@ -12,20 +12,23 @@ export type Project = {
   description: string;
   mockup: MockupKind;
   href: string;
+  /** Sitio del producto: si está, la tarjeta muestra "Visitar sitio". */
+  url?: string;
 };
 
 export const projects: Project[] = [
   {
     id: "alpha",
     index: "01",
-    title: "App de Servicios para tu hogar",
+    title: "MOFI",
     tag: "App Mobile / Panel de Administracion",
     type: "SAAS",
-    status: "EN DESARROLLO",
+    status: "TERMINADO",
     description:
       "Aplicacion Android/IOS para prestadores de servicios con un panel web de administracion.",
     mockup: "mobile",
     href: "#",
+    url: "https://mofi.com.ar/",
   },
   {
     id: "beta",
@@ -54,14 +57,15 @@ export const projects: Project[] = [
   {
     id: "custom-1",
     index: "04",
-    title: "Sistema POS 2.0",
-    tag: "Sistema De Ventas",
+    title: "AIPOS",
+    tag: "Punto de Venta con IA",
     type: "SAAS",
     status: "TERMINADO",
     description:
-      "Sistema Offline de gestión de ventas, productos y stock a medida.",
+      "Punto de venta para kioscos, almacenes, verdulerías y distribuidoras: venta rápida con lector y balanza, stock, caja y arqueo, fiado y un asistente con IA al que le preguntás por tus ventas. Versión offline (sin internet) u online.",
     mockup: "graph",
     href: "#",
+    url: "https://aipos.com.ar/",
   },
   {
     id: "custom-2",
@@ -78,12 +82,14 @@ export const projects: Project[] = [
   {
     id: "custom-3",
     index: "06",
-    title: "Proyecto Turnos",
-    tag: "Sistema de Gestion de Turnos",
+    title: "ReservaPlus",
+    tag: "Turnos Online y Gestion",
     type: "SAAS",
-    status: "PROXIMAMENTE",
-    description: "Sistema de gestion de turnos para tu negocio.",
+    status: "TERMINADO",
+    description:
+      "Turnos online para barberías, estética, canchas y más: tus clientes reservan desde un link sin registrarse y vos llevás la agenda, la caja y tus ganancias en un solo lugar.",
     mockup: "terminal",
     href: "#",
+    url: "https://reservaplus.com.ar/",
   },
 ];

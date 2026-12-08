@@ -37,11 +37,8 @@ const mockups = {
       projects.map((p) => {
         const Comp = mockups[p.mockup];
         return (
-          <a
-            href={whatsappHref(p.title)}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex min-w-0 flex-col overflow-hidden border border-rule bg-bg-raised transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[6px_6px_0_0_var(--color-accent)]"
+          <article
+            class="group relative flex min-w-0 flex-col overflow-hidden border border-rule bg-bg-raised transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[6px_6px_0_0_var(--color-accent)]"
             data-reveal
           >
             <div class="relative border-b border-rule overflow-hidden">
@@ -66,11 +63,29 @@ const mockups = {
                 {p.tag}
               </p>
               <p class="mt-4 text-sm leading-relaxed text-ink-soft">{p.description}</p>
-              <span class="mt-auto flex items-center gap-2 pt-5 font-mono text-[11px] uppercase tracking-widest text-accent opacity-0 transition-opacity group-hover:opacity-100">
-                Consultar por WhatsApp →
-              </span>
+              <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 font-mono text-[11px] uppercase tracking-widest">
+                {/* El enlace de WhatsApp cubre toda la tarjeta (after:inset-0), como antes. */}
+                <a
+                  href={whatsappHref(p.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`text-accent transition-opacity after:absolute after:inset-0 after:content-[''] ${p.url ? "" : "opacity-0 group-hover:opacity-100"}`}
+                >
+                  Consultar por WhatsApp →
+                </a>
+                {p.url && (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="relative z-10 text-ink-soft underline-offset-4 transition-colors hover:text-accent hover:underline"
+                  >
+                    Visitar sitio ↗
+                  </a>
+                )}
+              </div>
             </div>
-          </a>
+          </article>
         );
       })
     }
